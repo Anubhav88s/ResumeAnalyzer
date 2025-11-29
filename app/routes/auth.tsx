@@ -1,12 +1,18 @@
-import {usePuterStore} from "~/lib/puter";
-import {useEffect} from "react";
-import {useLocation, useNavigate} from "react-router";
+import { usePuterStore } from "~/lib/puter";
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router";
 
 export const meta = () => ([
     { title: 'Resumind | Auth' },
     { name: 'description', content: 'Log into your account' },
 ])
 
+/**
+ * Auth component.
+ * Handles user authentication (login/logout) using the Puter.js library.
+ *
+ * @returns {JSX.Element} The rendered Auth page.
+ */
 const Auth = () => {
     const { isLoading, auth } = usePuterStore();
     const location = useLocation();
@@ -14,7 +20,7 @@ const Auth = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if(auth.isAuthenticated) navigate(next);
+        if (auth.isAuthenticated) navigate(next);
     }, [auth.isAuthenticated, next])
 
     return (

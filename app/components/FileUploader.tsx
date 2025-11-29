@@ -1,11 +1,21 @@
-import {useState, useCallback} from 'react'
-import {useDropzone} from 'react-dropzone'
+import { useState, useCallback } from 'react'
+import { useDropzone } from 'react-dropzone'
 import { formatSize } from '../lib/utils'
 
+/**
+ * Props for the FileUploader component.
+ */
 interface FileUploaderProps {
     onFileSelect?: (file: File | null) => void;
 }
 
+/**
+ * FileUploader component.
+ * Allows users to upload a PDF resume via drag and drop or clicking.
+ *
+ * @param {FileUploaderProps} props - The component props.
+ * @returns {JSX.Element} The rendered FileUploader.
+ */
 const FileUploader = ({ onFileSelect }: FileUploaderProps) => {
     const onDrop = useCallback((acceptedFiles: File[]) => {
         const file = acceptedFiles[0] || null;
@@ -15,10 +25,10 @@ const FileUploader = ({ onFileSelect }: FileUploaderProps) => {
 
     const maxFileSize = 20 * 1024 * 1024; // 20MB in bytes
 
-    const {getRootProps, getInputProps, isDragActive, acceptedFiles} = useDropzone({
+    const { getRootProps, getInputProps, isDragActive, acceptedFiles } = useDropzone({
         onDrop,
         multiple: false,
-        accept: { 'application/pdf': ['.pdf']},
+        accept: { 'application/pdf': ['.pdf'] },
         maxSize: maxFileSize,
     })
 
@@ -51,7 +61,7 @@ const FileUploader = ({ onFileSelect }: FileUploaderProps) => {
                                 <img src="/icons/cross.svg" alt="remove" className="w-4 h-4" />
                             </button>
                         </div>
-                    ): (
+                    ) : (
                         <div>
                             <div className="mx-auto w-16 h-16 flex items-center justify-center mb-2">
                                 <img src="/icons/info.svg" alt="upload" className="size-20" />

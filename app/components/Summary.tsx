@@ -1,10 +1,18 @@
 import ScoreGauge from "~/components/ScoreGauge";
 import ScoreBadge from "~/components/ScoreBadge";
 
+/**
+ * Category component.
+ * Displays a single category score with a title and a badge.
+ *
+ * @param {Object} props - The component props.
+ * @param {string} props.title - The title of the category.
+ * @param {number} props.score - The score of the category.
+ */
 const Category = ({ title, score }: { title: string, score: number }) => {
     const textColor = score > 70 ? 'text-green-600'
-            : score > 49
-        ? 'text-yellow-600' : 'text-red-600';
+        : score > 49
+            ? 'text-yellow-600' : 'text-red-600';
 
     return (
         <div className="resume-summary">
@@ -21,6 +29,13 @@ const Category = ({ title, score }: { title: string, score: number }) => {
     )
 }
 
+/**
+ * Summary component.
+ * Displays the overall resume score and a breakdown of scores by category.
+ *
+ * @param {Object} props - The component props.
+ * @param {Feedback} props.feedback - The feedback object containing scores for different categories.
+ */
 const Summary = ({ feedback }: { feedback: Feedback }) => {
     return (
         <div className="bg-white rounded-2xl shadow-md w-full">

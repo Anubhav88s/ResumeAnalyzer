@@ -1,8 +1,16 @@
-import {Link} from "react-router";
+import { Link } from "react-router";
 import ScoreCircle from "~/components/ScoreCircle";
-import {useEffect, useState} from "react";
-import {usePuterStore} from "~/lib/puter";
+import { useEffect, useState } from "react";
+import { usePuterStore } from "~/lib/puter";
 
+/**
+ * ResumeCard component.
+ * Displays a summary card for a resume, including its score and a thumbnail.
+ *
+ * @param {Object} props - The component props.
+ * @param {Resume} props.resume - The resume object containing details and feedback.
+ * @returns {JSX.Element} The rendered ResumeCard.
+ */
 const ResumeCard = ({ resume: { id, companyName, jobTitle, feedback, imagePath } }: { resume: Resume }) => {
     const { fs } = usePuterStore();
     const [resumeUrl, setResumeUrl] = useState('');
@@ -10,7 +18,7 @@ const ResumeCard = ({ resume: { id, companyName, jobTitle, feedback, imagePath }
     useEffect(() => {
         const loadResume = async () => {
             const blob = await fs.read(imagePath);
-            if(!blob) return;
+            if (!blob) return;
             let url = URL.createObjectURL(blob);
             setResumeUrl(url);
         }
@@ -40,7 +48,7 @@ const ResumeCard = ({ resume: { id, companyName, jobTitle, feedback, imagePath }
                         />
                     </div>
                 </div>
-                )}
+            )}
         </Link>
     )
 }

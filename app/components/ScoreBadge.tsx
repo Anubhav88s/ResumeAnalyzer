@@ -1,7 +1,17 @@
+/**
+ * Props for the ScoreBadge component.
+ */
 interface ScoreBadgeProps {
   score: number;
 }
 
+/**
+ * ScoreBadge component.
+ * Displays a badge with a text label and color indicating the quality of the score.
+ *
+ * @param {ScoreBadgeProps} props - The component props.
+ * @returns {JSX.Element} The rendered ScoreBadge.
+ */
 const ScoreBadge: React.FC<ScoreBadgeProps> = ({ score }) => {
   let badgeColor = '';
   let badgeText = '';

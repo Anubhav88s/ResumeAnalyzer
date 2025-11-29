@@ -1,5 +1,11 @@
-import {Link} from "react-router";
+import { Link } from "react-router";
 
+/**
+ * Navbar component.
+ * Displays the application logo and navigation links.
+ *
+ * @returns {JSX.Element} The rendered Navbar.
+ */
 const Navbar = () => {
     return (
         <nav className="navbar">

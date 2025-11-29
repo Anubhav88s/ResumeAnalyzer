@@ -1,3 +1,11 @@
+/**
+ * ScoreCircle component.
+ * Displays a circular progress bar indicating the score.
+ *
+ * @param {Object} props - The component props.
+ * @param {number} props.score - The score to display (0-100).
+ * @returns {JSX.Element} The rendered ScoreCircle.
+ */
 const ScoreCircle = ({ score = 75 }: { score: number }) => {
     const radius = 40;
     const stroke = 8;

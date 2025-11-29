@@ -9,8 +9,8 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import {usePuterStore} from "~/lib/puter";
-import {useEffect} from "react";
+import { usePuterStore } from "~/lib/puter";
+import { useEffect } from "react";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -25,6 +25,14 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
+/**
+ * Layout component.
+ * Wraps the entire application and handles global initialization (e.g., Puter.js).
+ *
+ * @param {Object} props - The component props.
+ * @param {React.ReactNode} props.children - The child components to render.
+ * @returns {JSX.Element} The rendered Layout.
+ */
 export function Layout({ children }: { children: React.ReactNode }) {
   const { init } = usePuterStore();
 
@@ -42,7 +50,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {/* load puter.js here */}
-        <script src="https://js.puter.com/v2/"></script> 
+        <script src="https://js.puter.com/v2/"></script>
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -51,10 +59,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+/**
+ * App component.
+ * The root component that renders the Outlet for nested routes.
+ *
+ * @returns {JSX.Element} The rendered App.
+ */
 export default function App() {
   return <Outlet />;
 }
 
+/**
+ * ErrorBoundary component.
+ * Displays a fallback UI when an error occurs in the application.
+ *
+ * @param {Route.ErrorBoundaryProps} props - The error boundary props.
+ * @returns {JSX.Element} The rendered ErrorBoundary.
+ */
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   let message = "Oops!";
   let details = "An unexpected error occurred.";

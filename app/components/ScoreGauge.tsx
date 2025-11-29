@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 
+/**
+ * ScoreGauge component.
+ * Displays a semi-circular gauge indicating the score.
+ *
+ * @param {Object} props - The component props.
+ * @param {number} props.score - The score to display (0-100).
+ * @returns {JSX.Element} The rendered ScoreGauge.
+ */
 const ScoreGauge = ({ score = 75 }: { score: number }) => {
     const [pathLength, setPathLength] = useState(0);
     const pathRef = useRef<SVGPathElement>(null);

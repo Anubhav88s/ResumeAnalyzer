@@ -1,49 +1,61 @@
-import {Link, useNavigate, useParams} from "react-router";
-import {useEffect, useState} from "react";
-import {usePuterStore} from "~/lib/puter";
+import { Link, useNavigate, useParams } from "react-router";
+import { useEffect, useState } from "react";
+import { usePuterStore } from "~/lib/puter";
 import Summary from "~/components/Summary";
 import ATS from "~/components/ATS";
 import Details from "~/components/Details";
+import RecommendedJobs from "~/components/RecommendedJobs";
+import RecommendedProjects from '~/components/RecommendedProjects';
+import RecommendedKeywords from '~/components/RecommendedKeywords';
 
 export const meta = () => ([
     { title: 'Resumind | Review ' },
     { name: 'description', content: 'Detailed overview of your resume' },
 ])
 
+/**
+ * Resume component.
+ * Displays the detailed analysis of a specific resume.
+ * Includes summary, ATS score, detailed feedback, and recommendations for jobs, projects, and keywords.
+ *
+ * @returns {JSX.Element} The rendered Resume Review page.
+ */
 const Resume = () => {
     const { auth, isLoading, fs, kv } = usePuterStore();
     const { id } = useParams();
     const [imageUrl, setImageUrl] = useState('');
     const [resumeUrl, setResumeUrl] = useState('');
+    const [jobTitle, setJobTitle] = useState('');
     const [feedback, setFeedback] = useState<Feedback | null>(null);
     const navigate = useNavigate();
 
     useEffect(() => {
-        if(!isLoading && !auth.isAuthenticated) navigate(`/auth?next=/resume/${id}`);
-    }, [isLoading])
+        if (!isLoading && !auth.isAuthenticated) navigate(`/auth?next=/resume/${id}`);
+    }, [isLoading, id])
 
     useEffect(() => {
         const loadResume = async () => {
             const resume = await kv.get(`resume:${id}`);
 
-            if(!resume) return;
+            if (!resume) return;
 
             const data = JSON.parse(resume);
 
             const resumeBlob = await fs.read(data.resumePath);
-            if(!resumeBlob) return;
+            if (!resumeBlob) return;
 
             const pdfBlob = new Blob([resumeBlob], { type: 'application/pdf' });
             const resumeUrl = URL.createObjectURL(pdfBlob);
             setResumeUrl(resumeUrl);
 
             const imageBlob = await fs.read(data.imagePath);
-            if(!imageBlob) return;
+            if (!imageBlob) return;
             const imageUrl = URL.createObjectURL(imageBlob);
             setImageUrl(imageUrl);
 
             setFeedback(data.feedback);
-            console.log({resumeUrl, imageUrl, feedback: data.feedback });
+            setJobTitle(data.jobTitle);
+            console.log({ resumeUrl, imageUrl, feedback: data.feedback });
         }
 
         loadResume();
@@ -78,6 +90,9 @@ const Resume = () => {
                             <Summary feedback={feedback} />
                             <ATS score={feedback.ATS.score || 0} suggestions={feedback.ATS.tips || []} />
                             <Details feedback={feedback} />
+                            <RecommendedJobs role={jobTitle} />
+                            <RecommendedProjects role={jobTitle} />
+                            <RecommendedKeywords role={jobTitle} />
                         </div>
                     ) : (
                         <img src="/images/resume-scan-2.gif" className="w-full" />

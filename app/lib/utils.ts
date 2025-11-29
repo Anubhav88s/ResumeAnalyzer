@@ -1,10 +1,23 @@
-import {type ClassValue, clsx} from "clsx";
-import {twMerge} from "tailwind-merge";
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
 
+/**
+ * Utility function to merge Tailwind CSS classes.
+ * Uses clsx for conditional classes and tailwind-merge to handle conflicts.
+ *
+ * @param {...ClassValue[]} inputs - Class values to merge.
+ * @returns {string} The merged class string.
+ */
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
+/**
+ * Formats a file size in bytes to a human-readable string.
+ *
+ * @param {number} bytes - The size in bytes.
+ * @returns {string} The formatted size string (e.g., "1.5 MB").
+ */
 export function formatSize(bytes: number): string {
   if (bytes === 0) return '0 Bytes';
 
@@ -18,5 +31,10 @@ export function formatSize(bytes: number): string {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 }
 
+/**
+ * Generates a random UUID.
+ *
+ * @returns {string} A random UUID string.
+ */
 export const generateUUID = () => crypto.randomUUID();
 

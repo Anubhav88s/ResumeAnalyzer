@@ -12,6 +12,10 @@ const AccordionContext = createContext<AccordionContextType | undefined>(
     undefined
 );
 
+/**
+ * Custom hook to access the Accordion context.
+ * Throws an error if used outside of an Accordion provider.
+ */
 const useAccordion = () => {
     const context = useContext(AccordionContext);
     if (!context) {
@@ -27,12 +31,19 @@ interface AccordionProps {
     className?: string;
 }
 
+/**
+ * Root Accordion component.
+ * Manages the state of active items.
+ *
+ * @param {AccordionProps} props - The component props.
+ * @returns {JSX.Element} The rendered Accordion.
+ */
 export const Accordion: React.FC<AccordionProps> = ({
-                                                        children,
-                                                        defaultOpen,
-                                                        allowMultiple = false,
-                                                        className = "",
-                                                    }) => {
+    children,
+    defaultOpen,
+    allowMultiple = false,
+    className = "",
+}) => {
     const [activeItems, setActiveItems] = useState<string[]>(
         defaultOpen ? [defaultOpen] : []
     );
@@ -66,11 +77,18 @@ interface AccordionItemProps {
     className?: string;
 }
 
+/**
+ * Accordion Item component.
+ * Represents a single collapsible item within the Accordion.
+ *
+ * @param {AccordionItemProps} props - The component props.
+ * @returns {JSX.Element} The rendered Accordion Item.
+ */
 export const AccordionItem: React.FC<AccordionItemProps> = ({
-                                                                id,
-                                                                children,
-                                                                className = "",
-                                                            }) => {
+    id,
+    children,
+    className = "",
+}) => {
     return (
         <div className={`overflow-hidden border-b border-gray-200 ${className}`}>
             {children}
@@ -86,13 +104,20 @@ interface AccordionHeaderProps {
     iconPosition?: "left" | "right";
 }
 
+/**
+ * Accordion Header component.
+ * The clickable header that toggles the expansion of the item.
+ *
+ * @param {AccordionHeaderProps} props - The component props.
+ * @returns {JSX.Element} The rendered Accordion Header.
+ */
 export const AccordionHeader: React.FC<AccordionHeaderProps> = ({
-                                                                    itemId,
-                                                                    children,
-                                                                    className = "",
-                                                                    icon,
-                                                                    iconPosition = "right",
-                                                                }) => {
+    itemId,
+    children,
+    className = "",
+    icon,
+    iconPosition = "right",
+}) => {
     const { toggleItem, isItemActive } = useAccordion();
     const isActive = isItemActive(itemId);
 
@@ -144,11 +169,18 @@ interface AccordionContentProps {
     className?: string;
 }
 
+/**
+ * Accordion Content component.
+ * The content that is shown or hidden based on the item's active state.
+ *
+ * @param {AccordionContentProps} props - The component props.
+ * @returns {JSX.Element} The rendered Accordion Content.
+ */
 export const AccordionContent: React.FC<AccordionContentProps> = ({
-                                                                      itemId,
-                                                                      children,
-                                                                      className = "",
-                                                                  }) => {
+    itemId,
+    children,
+    className = "",
+}) => {
     const { isItemActive } = useAccordion();
     const isActive = isItemActive(itemId);
 

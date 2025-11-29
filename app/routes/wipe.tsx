@@ -2,6 +2,13 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { usePuterStore } from "~/lib/puter";
 
+/**
+ * WipeApp component.
+ * A utility page to clear all app data and files.
+ * Useful for resetting the application state.
+ *
+ * @returns {JSX.Element} The rendered WipeApp page.
+ */
 const WipeApp = () => {
     const { auth, isLoading, error, clearError, fs, ai, kv } = usePuterStore();
     const navigate = useNavigate();

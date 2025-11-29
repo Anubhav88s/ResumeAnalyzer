@@ -35,6 +35,10 @@ declare global {
 }
 
 // 🧩 Define the shape of the Zustand store
+/**
+ * Interface for the Puter Zustand store.
+ * Manages authentication, file system, AI, and key-value store state and operations.
+ */
 interface PuterStore {
     isLoading: boolean;
     error: string | null;
@@ -76,6 +80,10 @@ const getPuter = (): typeof window.puter | null =>
     typeof window !== "undefined" && window.puter ? window.puter : null;
 
 // 🧠 Zustand store for managing all Puter.js SDK state and methods
+/**
+ * Zustand hook to access the Puter store.
+ * Provides access to Puter.js SDK functionality wrapped in a reactive state.
+ */
 export const usePuterStore = create<PuterStore>((set, get) => {
 
     // 🚨 Helper to update error state in store

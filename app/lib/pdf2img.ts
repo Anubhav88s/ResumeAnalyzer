@@ -1,3 +1,6 @@
+/**
+ * Result of a PDF to image conversion.
+ */
 export interface PdfConversionResult {
     imageUrl: string;
     file: File | null;
@@ -8,6 +11,12 @@ let pdfjsLib: any = null;
 let isLoading = false;
 let loadPromise: Promise<any> | null = null;
 
+/**
+ * Loads the PDF.js library dynamically.
+ * Ensures the library is loaded only once.
+ *
+ * @returns {Promise<any>} The loaded PDF.js library.
+ */
 async function loadPdfJs(): Promise<any> {
     if (pdfjsLib) return pdfjsLib;
     if (loadPromise) return loadPromise;
@@ -25,6 +34,12 @@ async function loadPdfJs(): Promise<any> {
     return loadPromise;
 }
 
+/**
+ * Converts the first page of a PDF file to a PNG image.
+ *
+ * @param {File} file - The PDF file to convert.
+ * @returns {Promise<PdfConversionResult>} The conversion result containing the image URL and file.
+ */
 export async function convertPdfToImage(
     file: File
 ): Promise<PdfConversionResult> {

@@ -1,15 +1,28 @@
 import React from 'react'
 
+/**
+ * Represents a single suggestion for improvement.
+ */
 interface Suggestion {
   type: "good" | "improve";
   tip: string;
 }
 
+/**
+ * Props for the ATS component.
+ */
 interface ATSProps {
   score: number;
   suggestions: Suggestion[];
 }
 
+/**
+ * ATS (Applicant Tracking System) Component.
+ * Displays the ATS score, a visual indicator (icon and color), and a list of suggestions.
+ *
+ * @param {ATSProps} props - The component props.
+ * @returns {JSX.Element} The rendered ATS score card.
+ */
 const ATS: React.FC<ATSProps> = ({ score, suggestions }) => {
   // Determine background gradient based on score
   const gradientClass = score > 69
